@@ -11,21 +11,23 @@
  */
 class Solution {
 public:
-    int height(TreeNode* root){
-        if(!root) return 0;
+    bool check = true;
+    int solve(TreeNode* root){
+        if(check == false) return 0;
+       if(!root) return 0;
 
-        int lh = height(root->left);
-        int rh = height(root->right);
+       int lh = solve(root->left);
+       int rh = solve(root->right);
+        if(abs(lh-rh) > 1){
+            check = false;
+            return 0;    
+        } 
+       return max(lh, rh) +1;
 
-        if(lh < 0 || rh < 0) return -1;
-        if(abs(lh-rh) > 1) return -1;
-
-        return max(lh,rh)+1;
     }
     bool isBalanced(TreeNode* root) {
-        int ans = height(root);
-        if(ans < 0) return false;
-
-        return true;
+        if(!root) return true;
+        int c = solve(root);
+       return check;
     }
 };
